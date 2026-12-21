@@ -32,23 +32,14 @@ class DockerfileUserInspection : LocalInspectionTool() {
             override fun visitFile(file: PsiFile) {
                 if (file !is DockerPsiFile) return
 
-                val buildStages =
-                    file
-                        .findChildrenByClass(DockerFileFromCommand::class.java)
-                        .associateBy { it.textOffset }
-                val resolvedUsers =
-                    file
-                        .findChildrenByClass(DockerFileUserCommand::class.java)
-                        .associateBy { it.textOffset }
+                val stages = buildStages(file)
+                val lastStage = stages.lastOrNull() ?: return
+                val effectiveUser = resolveEffectiveUser(lastStage)
 
-                val lastStageOffset = buildStages.keys.maxOrNull() ?: return
-                val lastUserOffset = resolvedUsers.keys.maxOrNull()
-
-                val lastStage = buildStages[lastStageOffset] ?: return
-                if (lastUserOffset == null || lastUserOffset < lastStageOffset) {
+                if (effectiveUser == null) {
                     val descriptor =
                         HtmlProblemDescriptor(
-                            lastStage,
+                            lastStage.fromCommand,
                             SecurityPluginBundle.message("dfs002.documentation"),
                             SecurityPluginBundle.message("dfs002.missing-user"),
                             ProblemHighlightType.ERROR,
@@ -58,25 +49,26 @@ class DockerfileUserInspection : LocalInspectionTool() {
                     return
                 }
 
-                val lastUser = resolvedUsers[lastUserOffset] ?: return
-                val variables = lastUser.variableRefSimpleList
+                val targetElement = if (effectiveUser.inherited) lastStage.fromCommand else effectiveUser.userCommand
+                val replaceWithNobody = !effectiveUser.inherited
+                val variables = effectiveUser.userCommand.variableRefSimpleList
 
                 val username =
                     if (variables.isNotEmpty()) {
                         val descriptor =
                             HtmlProblemDescriptor(
-                                lastUser,
+                                targetElement,
                                 SecurityPluginBundle.message("dfs002.documentation"),
                                 SecurityPluginBundle.message("dfs002.arg-in-user"),
                                 ProblemHighlightType.ERROR,
-                                arrayOf(ReplaceOrAddUserQuickFix(replace = true)),
+                                arrayOf(ReplaceOrAddUserQuickFix(replace = replaceWithNobody)),
                             )
                         holder.registerProblem(descriptor)
 
                         val referencedNameVariable = variables.firstOrNull() ?: return
                         referencedNameVariable.resolveVariable()
                     } else {
-                        val commandParts = DockerPsiAnalyzer.splitCommand(lastUser)
+                        val commandParts = DockerPsiAnalyzer.splitCommand(effectiveUser.userCommand)
                         if (commandParts.size != 2) return
                         commandParts.lastOrNull()
                     }
@@ -84,11 +76,11 @@ class DockerfileUserInspection : LocalInspectionTool() {
                 if (username != null && PROHIBITED_USERS.contains(username)) {
                     val descriptor =
                         HtmlProblemDescriptor(
-                            lastUser,
+                            targetElement,
                             SecurityPluginBundle.message("dfs002.documentation"),
                             SecurityPluginBundle.message("dfs002.root-user-is-used"),
                             ProblemHighlightType.ERROR,
-                            arrayOf(ReplaceOrAddUserQuickFix(replace = true)),
+                            arrayOf(ReplaceOrAddUserQuickFix(replace = replaceWithNobody)),
                         )
 
                     holder.registerProblem(descriptor)
@@ -96,6 +88,67 @@ class DockerfileUserInspection : LocalInspectionTool() {
             }
         }
     }
+
+    private fun buildStages(file: DockerPsiFile): List<BuildStage> {
+        val fromCommands =
+            file
+                .findChildrenByClass(DockerFileFromCommand::class.java)
+                .sortedBy { it.textOffset }
+        val userCommands =
+            file
+                .findChildrenByClass(DockerFileUserCommand::class.java)
+                .sortedBy { it.textOffset }
+
+        val stagesByAlias = mutableMapOf<String, BuildStage>()
+        return fromCommands.mapIndexed { index, fromCommand ->
+            val startOffset = fromCommand.textOffset
+            val endOffset = fromCommands.getOrNull(index + 1)?.textOffset ?: Int.MAX_VALUE
+            val lastUser = userCommands.lastOrNull { it.textOffset in startOffset until endOffset }
+            val parentStage = extractParentStageName(fromCommand)?.let { stagesByAlias[it] }
+            val alias = fromCommand.fromStageDeclaration?.declaredName?.text?.lowercase()
+
+            BuildStage(
+                fromCommand = fromCommand,
+                parentStage = parentStage,
+                lastUser = lastUser,
+            ).also { stage ->
+                if (alias != null) {
+                    stagesByAlias[alias] = stage
+                }
+            }
+        }
+    }
+
+    private fun extractParentStageName(fromCommand: DockerFileFromCommand): String? {
+        val nameChains = fromCommand.nameChainList
+        if (nameChains.size != 1) return null
+        val imageRef = nameChains.single()
+        if (imageRef.variableRefSimpleList.isNotEmpty()) return null
+        val name = imageRef.text
+        if (":" in name || "@" in name || "/" in name) return null
+        return name.lowercase()
+    }
+
+    private fun resolveEffectiveUser(stage: BuildStage): EffectiveUser? {
+        stage.lastUser?.let { return EffectiveUser(it, inherited = false) }
+        var current = stage.parentStage
+        while (current != null) {
+            current.lastUser?.let { return EffectiveUser(it, inherited = true) }
+            current = current.parentStage
+        }
+        return null
+    }
+
+    private data class BuildStage(
+        val fromCommand: DockerFileFromCommand,
+        val parentStage: BuildStage?,
+        val lastUser: DockerFileUserCommand?,
+    )
+
+    private data class EffectiveUser(
+        val userCommand: DockerFileUserCommand,
+        val inherited: Boolean,
+    )
 
     private class ReplaceOrAddUserQuickFix(
         private val replace: Boolean,
