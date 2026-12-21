@@ -1,0 +1,8 @@
+FROM node:26-alpine AS base
+USER nobody
+
+FROM alpine:3.19 AS builder
+RUN echo "build"
+
+FROM base AS runtime
+COPY --from=builder /app /app

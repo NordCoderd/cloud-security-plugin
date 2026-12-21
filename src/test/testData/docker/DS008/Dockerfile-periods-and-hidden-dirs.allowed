@@ -1,0 +1,6 @@
+FROM alpine:3.13
+WORKDIR /etc/nginx/conf.d
+WORKDIR /app/v1.2.3/dist
+WORKDIR /home/user/.config
+WORKDIR /var/www/example.com
+WORKDIR /.venv

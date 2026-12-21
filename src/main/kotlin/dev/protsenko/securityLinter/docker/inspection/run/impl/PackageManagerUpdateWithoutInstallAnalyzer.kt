@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.UpdateWithoutInstallValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class PackageManagerUpdateWithoutInstallAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "orphan-package-update"
+    override val optionLabelKey: String = "dfs021.option.orphan-package-update"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

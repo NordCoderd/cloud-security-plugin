@@ -1,0 +1,7 @@
+FROM alpine:3.13
+WORKDIR /app/@scope/pkg
+WORKDIR /app/foo~bar
+WORKDIR /app/key=value
+WORKDIR "/src/My.Server"
+WORKDIR "/path/with spaces/app"
+WORKDIR '/src/My.Server'

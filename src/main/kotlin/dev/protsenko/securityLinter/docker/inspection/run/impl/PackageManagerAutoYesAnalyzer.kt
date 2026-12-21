@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.PackageManagerAutoYesValidato
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class PackageManagerAutoYesAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "package-manager-auto-yes"
+    override val optionLabelKey: String = "dfs020.option.package-manager-auto-yes"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

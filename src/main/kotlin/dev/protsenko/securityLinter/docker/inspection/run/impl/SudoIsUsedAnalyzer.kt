@@ -9,6 +9,13 @@ import dev.protsenko.securityLinter.docker.checker.SudoIsUsedValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class SudoIsUsedAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = RULE_ID
+    override val optionLabelKey: String = "dfs022.option.sudo-is-used"
+
+    companion object {
+        const val RULE_ID = "sudo-is-used"
+    }
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

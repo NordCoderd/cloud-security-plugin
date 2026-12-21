@@ -2,6 +2,20 @@
 
 # Cloud (IaC) Security Changelog
 
+## [2.1.0] 21-12-2026
+
+### Added
+
+- Added per-rule checkboxes in inspection settings for multi-rule Dockerfile (`USER`, `FROM`, `CMD`/`ENTRYPOINT`, `COPY`/`ADD`, `EXPOSE`, `RUN`) and Docker Compose inspections, allowing individual checks to be disabled independently ([#10](https://github.com/NordCoderd/cloud-security-plugin/issues/10)).
+
+### Fixed
+
+- Fixed a false positive in the Dockerfile `USER` inspection (`User should be declared`) when the final stage inherits a non-root user from a previous build stage ([#9](https://github.com/NordCoderd/cloud-security-plugin/issues/9)).
+- Fixed missed detections in the Dockerfile `USER` inspection for `root:<group>` / `0:<group>`, braced variables (`USER ${var}`), and commands with multiple spaces or tabs (also improving whitespace parsing for `EXPOSE` and `RUN cd`), and fixed the `Add nobody user` quick fix to insert a proper whitespace PSI element.
+- Fixed a false positive in the Dockerfile `WORKDIR` inspection (`WORKDIR path not absolute`) for valid absolute paths containing periods, trailing slashes, spaces, special POSIX characters, embedded variables, or Windows forward slashes, and tightened validation of invalid drive letters, malformed variables, and mismatched quotes ([#8](https://github.com/NordCoderd/cloud-security-plugin/issues/8)).
+
+Thanks to [@MonstraG](https://github.com/MonstraG) for reporting these issues and suggesting the improvement.
+
 ## [2.0.21] 02-05-2026
 
 ### Updated

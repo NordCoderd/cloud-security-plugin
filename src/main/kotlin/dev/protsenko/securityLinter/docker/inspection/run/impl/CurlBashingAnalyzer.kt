@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.CurlBashingValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class CurlBashingAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "curl-bashing"
+    override val optionLabelKey: String = "dfs017.option.curl-bashing"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

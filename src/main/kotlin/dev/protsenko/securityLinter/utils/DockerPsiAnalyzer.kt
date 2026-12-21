@@ -1,10 +1,12 @@
 package dev.protsenko.securityLinter.utils
 
 import com.intellij.docker.dockerFile.parser.psi.DockerFileArgDeclaration
-import com.intellij.docker.dockerFile.parser.psi.DockerFileVariableRefSimple
 import com.intellij.docker.dockerFile.parser.psi.DockerPsiCommand
+import com.intellij.docker.dockerFile.parser.psi.DockerPsiVariableReference
 
 object DockerPsiAnalyzer {
+    private val WHITESPACE_REGEX = Regex("\\s+")
+
     /**
      * By some reasons Docker plugin in some cases return PSI elements without children.
      * In that case we should retrieve value of docker command.
@@ -14,10 +16,14 @@ object DockerPsiAnalyzer {
      */
     fun splitCommand(dockerElement: DockerPsiCommand): List<String> = splitCommand(dockerElement.text)
 
-    fun splitCommand(text: String): List<String> = text.trim().split(" ").map { it.trim() }
+    fun splitCommand(text: String): List<String> =
+        text
+            .trim()
+            .split(WHITESPACE_REGEX)
+            .filter { it.isNotEmpty() }
 }
 
-fun DockerFileVariableRefSimple.resolveVariable(): String? {
+fun DockerPsiVariableReference.resolveVariable(): String? {
     val resolvedElement = this.resolve() as? DockerFileArgDeclaration ?: return null
     return resolvedElement.anyValue?.text
 }

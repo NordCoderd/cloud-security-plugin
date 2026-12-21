@@ -1,0 +1,8 @@
+FROM node:26-alpine AS stageA
+USER root
+
+FROM stageA AS stageB
+USER nobody
+
+FROM stageB AS stageC
+RUN echo "final"

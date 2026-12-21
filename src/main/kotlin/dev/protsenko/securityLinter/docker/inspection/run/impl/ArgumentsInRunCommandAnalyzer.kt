@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.core.SecurityPluginBundle
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class ArgumentsInRunCommandAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "arg-in-run"
+    override val optionLabelKey: String = "dfs016.option.arg-in-run"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

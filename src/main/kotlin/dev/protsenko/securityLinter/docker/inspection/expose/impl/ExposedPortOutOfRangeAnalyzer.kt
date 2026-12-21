@@ -9,6 +9,13 @@ import dev.protsenko.securityLinter.core.quickFix.DeletePsiElementQuickFix
 import dev.protsenko.securityLinter.docker.inspection.expose.core.DockerfileExposeAnalyzer
 
 class ExposedPortOutOfRangeAnalyzer : DockerfileExposeAnalyzer {
+    override val ruleId: String = RULE_ID
+    override val optionLabelKey: String = "dfs010.option.port-out-of-range"
+
+    companion object {
+        const val RULE_ID = "port-out-of-range"
+    }
+
     override fun handle(
         ports: List<Int>,
         psiElement: PsiElement,

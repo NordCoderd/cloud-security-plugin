@@ -1,0 +1,12 @@
+FROM alpine:3.13
+WORKDIR /src/My.Server
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR sub/dir</warning>
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR ./My.Server</warning>
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR ../My.Server</warning>
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR ~/My.Server</warning>
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR .config</warning>

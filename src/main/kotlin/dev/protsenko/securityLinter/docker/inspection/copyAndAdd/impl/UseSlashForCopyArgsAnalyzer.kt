@@ -9,6 +9,13 @@ import dev.protsenko.securityLinter.docker.inspection.copyAndAdd.core.Dockerfile
 import dev.protsenko.securityLinter.utils.removeQuotes
 
 class UseSlashForCopyArgsAnalyzer : DockerfileCopyOrAddAnalyzer {
+    override val ruleId: String = RULE_ID
+    override val optionLabelKey: String = "dfs008.option.use-slash-for-copy-args"
+
+    companion object {
+        const val RULE_ID = "use-slash-for-copy-args"
+    }
+
     override fun handle(
         element: DockerFileAddOrCopyCommand,
         holder: ProblemsHolder,

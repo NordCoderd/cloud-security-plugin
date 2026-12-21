@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.ApkNoCacheValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class ApkNoCacheValidatorAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "apk-no-cache"
+    override val optionLabelKey: String = "dfs030.option.apk-no-cache"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

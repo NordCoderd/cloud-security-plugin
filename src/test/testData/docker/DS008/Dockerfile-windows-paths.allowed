@@ -1,0 +1,7 @@
+FROM mcr.microsoft.com/windows/nanoserver:ltsc2022
+WORKDIR C:/app
+WORKDIR C:/src/My.Server
+WORKDIR c:/app/sub
+WORKDIR "C:\src\My.Server"
+WORKDIR "C:/Program Files/My.App"
+WORKDIR "C:\Program Files\My.App"

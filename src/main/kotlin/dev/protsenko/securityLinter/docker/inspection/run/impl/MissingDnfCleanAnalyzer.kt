@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.DnfCleanAllValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class MissingDnfCleanAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "missing-dnf-clean"
+    override val optionLabelKey: String = "dfs019.option.missing-dnf-clean"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

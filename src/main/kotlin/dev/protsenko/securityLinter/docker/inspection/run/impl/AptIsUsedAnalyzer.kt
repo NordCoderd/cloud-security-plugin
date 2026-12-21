@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.AptIsUsedValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class AptIsUsedAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "apt-is-used"
+    override val optionLabelKey: String = "dfs015.option.apt-is-used"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

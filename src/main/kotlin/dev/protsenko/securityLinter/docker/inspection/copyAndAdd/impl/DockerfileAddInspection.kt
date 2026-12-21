@@ -16,6 +16,13 @@ import dev.protsenko.securityLinter.utils.extension
 import dev.protsenko.securityLinter.utils.removeQuotes
 
 class DockerfileAddInspection : DockerfileCopyOrAddAnalyzer {
+    override val ruleId: String = RULE_ID
+    override val optionLabelKey: String = "dfs007.option.add-instead-of-copy"
+
+    companion object {
+        const val RULE_ID = "add-instead-of-copy"
+    }
+
     override fun handle(
         element: DockerFileAddOrCopyCommand,
         holder: ProblemsHolder,

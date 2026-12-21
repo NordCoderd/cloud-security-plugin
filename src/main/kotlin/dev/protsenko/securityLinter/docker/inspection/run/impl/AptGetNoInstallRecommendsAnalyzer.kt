@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.AptGetNoInstallRecommendsVali
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class AptGetNoInstallRecommendsAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "apt-get-no-install-recommends"
+    override val optionLabelKey: String = "dfs014.option.apt-get-no-install-recommends"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

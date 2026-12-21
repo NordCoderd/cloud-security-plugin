@@ -1,0 +1,4 @@
+FROM node:26-alpine AS stageA
+USER nobody
+
+FROM stagea AS stageB

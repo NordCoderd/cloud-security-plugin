@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.UserAddValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class UserAddAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "useradd-missing-l-flag"
+    override val optionLabelKey: String = "dfs029.option.useradd-missing-l-flag"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

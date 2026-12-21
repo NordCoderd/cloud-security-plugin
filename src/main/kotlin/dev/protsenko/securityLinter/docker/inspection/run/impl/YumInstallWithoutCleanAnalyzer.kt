@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.YumInstallWithoutCleanValidat
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class YumInstallWithoutCleanAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "missing-yum-clean"
+    override val optionLabelKey: String = "dfs024.option.missing-yum-clean"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

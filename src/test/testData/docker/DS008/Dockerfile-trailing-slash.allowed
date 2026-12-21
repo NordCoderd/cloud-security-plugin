@@ -1,0 +1,4 @@
+FROM alpine:3.13
+WORKDIR /
+WORKDIR /app/
+WORKDIR /src/My.Server/

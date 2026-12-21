@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.DistUpgradeValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class DistUpgradeAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "dist-upgrade"
+    override val optionLabelKey: String = "dfs018.option.dist-upgrade"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

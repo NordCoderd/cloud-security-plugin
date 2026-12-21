@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.WgetProgressBarValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class WgetWithoutRecommendedFlagsAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "wget-without-progress-or-quiet"
+    override val optionLabelKey: String = "dfs032.option.wget-without-progress-or-quiet"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

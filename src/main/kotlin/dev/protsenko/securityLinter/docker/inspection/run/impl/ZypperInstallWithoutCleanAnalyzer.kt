@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.ZypperInstallWithoutCleanVali
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class ZypperInstallWithoutCleanAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "missing-zypper-clean"
+    override val optionLabelKey: String = "dfs025.option.missing-zypper-clean"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

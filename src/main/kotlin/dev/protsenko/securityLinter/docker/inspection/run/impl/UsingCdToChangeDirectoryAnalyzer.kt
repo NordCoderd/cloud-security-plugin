@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnal
 import dev.protsenko.securityLinter.utils.DockerPsiAnalyzer
 
 class UsingCdToChangeDirectoryAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "using-cd"
+    override val optionLabelKey: String = "dfs023.option.using-cd"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

@@ -11,6 +11,13 @@ import dev.protsenko.securityLinter.core.quickFix.DeletePsiElementQuickFix
 import dev.protsenko.securityLinter.docker.inspection.copyAndAdd.core.DockerfileCopyOrAddAnalyzer
 
 class CopyReferringToCurrentImageAnalyzer : DockerfileCopyOrAddAnalyzer {
+    override val ruleId: String = RULE_ID
+    override val optionLabelKey: String = "dfs006.option.copy-referring-to-current-image"
+
+    companion object {
+        const val RULE_ID = "copy-referring-to-current-image"
+    }
+
     override fun handle(
         element: DockerFileAddOrCopyCommand,
         holder: ProblemsHolder,

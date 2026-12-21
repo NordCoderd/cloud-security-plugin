@@ -10,6 +10,13 @@ import dev.protsenko.securityLinter.core.quickFix.DeletePsiElementQuickFix
 import dev.protsenko.securityLinter.docker.inspection.expose.core.DockerfileExposeAnalyzer
 
 class SshPortExposedAnalyzer : DockerfileExposeAnalyzer {
+    override val ruleId: String = RULE_ID
+    override val optionLabelKey: String = "dfs011.option.ssh-port-exposed"
+
+    companion object {
+        const val RULE_ID = "ssh-port-exposed"
+    }
+
     override fun handle(
         ports: List<Int>,
         psiElement: PsiElement,

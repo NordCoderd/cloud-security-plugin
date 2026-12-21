@@ -1,0 +1,8 @@
+FROM alpine:3.13
+# not flagged (good)
+WORKDIR /src/MyServer
+# previously flagged (issue #8)
+WORKDIR /src/My.Server
+# flagged (good)
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR src/MyServer</warning>

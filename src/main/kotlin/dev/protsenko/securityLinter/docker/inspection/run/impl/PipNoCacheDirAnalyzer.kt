@@ -9,6 +9,9 @@ import dev.protsenko.securityLinter.docker.checker.PipNoCacheDirValidator
 import dev.protsenko.securityLinter.docker.inspection.run.core.DockerfileRunAnalyzer
 
 class PipNoCacheDirAnalyzer : DockerfileRunAnalyzer {
+    override val ruleId: String = "pip-no-cache-dir"
+    override val optionLabelKey: String = "dfs031.option.pip-no-cache-dir"
+
     override fun handle(
         runCommand: String,
         psiElement: PsiElement,

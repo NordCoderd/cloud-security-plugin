@@ -13,10 +13,13 @@ object ImageAnalyzer {
         holder: ProblemsHolder,
         element: PsiElement,
         aliasToImageDefinition: Map<String, ImageDefinition>,
+        checkMissingVersionTag: Boolean = true,
+        checkLatestTag: Boolean = true,
     ) {
         val effectiveImageDefinition = aliasToImageDefinition[imageDefinition.imageName] ?: imageDefinition
 
         if (effectiveImageDefinition.version == null) {
+            if (!checkMissingVersionTag) return
             val descriptor =
                 HtmlProblemDescriptor(
                     element,
@@ -28,6 +31,7 @@ object ImageAnalyzer {
 
             holder.registerProblem(descriptor)
         } else if (effectiveImageDefinition.version == DockerRepoTag.DEFAULT_TAG) {
+            if (!checkLatestTag) return
             val descriptor =
                 HtmlProblemDescriptor(
                     element,

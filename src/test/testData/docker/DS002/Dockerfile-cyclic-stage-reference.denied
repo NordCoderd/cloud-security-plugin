@@ -1,0 +1,4 @@
+FROM stageB AS stageA
+
+<error descr="User should be declared, often by default it is root
+Running containers with 'root' user can lead to a container escape situation.">FROM stageA AS stageB</error>

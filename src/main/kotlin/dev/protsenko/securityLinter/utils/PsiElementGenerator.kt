@@ -8,6 +8,7 @@ import com.intellij.openapi.project.Project
 import com.intellij.psi.PsiElement
 import com.intellij.psi.PsiFile
 import com.intellij.psi.PsiFileFactory
+import com.intellij.psi.PsiParserFacade
 import com.intellij.psi.util.childrenOfType
 
 object PsiElementGenerator {
@@ -63,9 +64,6 @@ object PsiElementGenerator {
         return rawFile.childrenOfType<PsiElement>().firstOrNull()
     }
 
-    fun newLine(project: Project): PsiElement? {
-        val factory = PsiFileFactory.getInstance(project)
-        val emptyFile = factory.createFileFromText("raw", PlainTextFileType.INSTANCE, "\n")
-        return emptyFile.firstChild
-    }
+    fun newLine(project: Project): PsiElement =
+        PsiParserFacade.getInstance(project).createWhiteSpaceFromText("\n")
 }

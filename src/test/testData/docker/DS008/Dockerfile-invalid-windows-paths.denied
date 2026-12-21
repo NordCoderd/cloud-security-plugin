@@ -1,0 +1,9 @@
+FROM mcr.microsoft.com/windows/nanoserver:ltsc2022
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR C:app</warning>
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR "1:\app"</warning>
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR 1:/app</warning>
+<warning descr="WORKDIR path not absolute
+For clarity and reliability, you should always use absolute paths for your WORKDIR.">WORKDIR "-:\app"</warning>
