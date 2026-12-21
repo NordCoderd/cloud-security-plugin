@@ -1,0 +1,9 @@
+FROM node:26-alpine AS base
+RUN echo "no user"
+
+FROM base AS sibling
+USER nobody
+
+<error descr="User should be declared, often by default it is root
+Running containers with 'root' user can lead to a container escape situation.">FROM base AS final</error>
+RUN echo "final"

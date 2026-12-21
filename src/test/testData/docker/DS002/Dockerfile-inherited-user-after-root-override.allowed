@@ -1,0 +1,6 @@
+FROM node:26-alpine AS stageA
+USER root
+RUN echo "setup"
+USER nobody
+
+FROM stageA AS stageB

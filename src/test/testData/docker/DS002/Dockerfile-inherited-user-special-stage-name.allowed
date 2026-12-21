@@ -1,0 +1,4 @@
+FROM node:26-alpine AS base-stage_1
+USER nobody
+
+FROM base-stage_1 AS final-stage

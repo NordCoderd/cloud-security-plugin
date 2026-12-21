@@ -1,0 +1,6 @@
+ARG user=root
+FROM node:26-alpine AS stageA
+USER $user
+
+<error descr="Image user should not be 'root'
+Running containers with 'root' user can lead to a container escape situation."><error descr="User should be static. Dynamic user assignment can be overridden to root, risking container escape.">FROM stageA AS stageB</error></error>

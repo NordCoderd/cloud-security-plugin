@@ -1,0 +1,8 @@
+FROM node:26-alpine AS stageA
+USER nobody
+RUN echo "as nobody"
+USER root
+RUN echo "back to root"
+
+<error descr="Image user should not be 'root'
+Running containers with 'root' user can lead to a container escape situation.">FROM stageA AS stageB</error>

@@ -1,0 +1,5 @@
+FROM node:26-alpine AS stageA
+USER nobody
+
+FROM stageA
+RUN echo "final"
